@@ -1,0 +1,7 @@
+numpy==2.5.5
+ollama==0.6.3
+opencv-python==5.1.0.95
+pydantic==2.14.4
+starlette==1.10.0
+tzdata==2026.6
+uvicorn==0.55.0

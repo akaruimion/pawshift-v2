@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1120">
+  <title>PawShift</title>
+  <link rel="stylesheet" href="/assets/theme.css">
+  <script src="/assets/dashboard.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="paw" viewBox="0 0 48 48"><path fill="currentColor" d="M24 22c-6 0-8 6-12 9-4 4-2 10 3 11 3 1 6-2 9-2s6 3 9 2c5-1 7-7 3-11-4-3-6-9-12-9Z"/><ellipse fill="currentColor" cx="8" cy="19" rx="4.5" ry="6.5" transform="rotate(-26 8 19)"/><ellipse fill="currentColor" cx="18" cy="11" rx="4.8" ry="7" transform="rotate(-12 18 11)"/><ellipse fill="currentColor" cx="30" cy="11" rx="4.8" ry="7" transform="rotate(12 30 11)"/><ellipse fill="currentColor" cx="40" cy="19" rx="4.5" ry="6.5" transform="rotate(26 40 19)"/></symbol>
+    <symbol id="upload" viewBox="0 0 48 48"><path d="M14 36h-3a8 8 0 0 1-1.3-15.9 14 14 0 0 1 26.1-1.7A8.8 8.8 0 0 1 36 36h-3M24 39V21m-7 7 7-7 7 7"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4a1 1 0 0 0-1.5.9v14.2a1 1 0 0 0 1.5.9l12-7.1a1 1 0 0 0 0-1.8z"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7.3 10-7.3S22 12 22 12s-3.5 7.3-10 7.3S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m8 12 2.7 2.7L16 9.3"/></symbol>
+    <symbol id="bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 6-3 7-3 9h18c0-2-3-3-3-9M10 21h4"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6H7.5"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2.5-6.5-3-10-1v15c3.5-2 7-1.5 10 1 3-2.5 6.5-3 10-1V5c-3.5-2-7-1.5-10 1Zm0 0v15"/></symbol>
+    <symbol id="bulb" viewBox="0 0 24 24"><path d="M8 17v-1c0-2-3-3-3-7a7 7 0 0 1 14 0c0 4-3 5-3 7v1zM9 21h6m-3-4V9m-2 2 2-2 2 2"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M5.1 17.8 3 22l5.1-2.1a12 12 0 0 0 3.9.6c5.5 0 10-3.8 10-8.5S17.5 3.5 12 3.5 2 7.3 2 12c0 2.2 1.1 4.2 3.1 5.8Z"/><path d="M8 12h.1m3.9 0h.1m3.9 0h.1"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="m21 3-7 18-3.5-7.5L3 10zM10.5 13.5 21 3"/></symbol>
+    <symbol id="why" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9.2a3 3 0 0 1 6 .3c0 2-3 2-3 4m0 3.5h.1"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.3"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2"/></symbol>
+  </svg>
+  <main class="shell">
+    <header class="brand">
+      <span class="logo"><svg class="icon"><use href="#paw"/></svg></span>
+      <div class="brand-copy"><h1>PawShift</h1><p>Stay connected, even when you're away.</p></div>
+    </header>
+
+    <form id="analysis-form">
+      <section class="profile" aria-label="Dog profile">
+        <svg class="avatar profile-avatar" viewBox="0 0 48 48" aria-hidden="true"><use href="#paw"/></svg>
+        <div class="profile-copy"><h2 id="dog-heading">Your dog's day</h2><p>Personalized behavioral monitoring</p></div>
+        <div class="profile-fields">
+          <label for="dog-name" class="sr-only">Dog's name</label>
+          <input id="dog-name" autocomplete="off" maxlength="80" placeholder="Enter dog's name">
+          <label for="saved-dog" class="sr-only">Saved profiles</label>
+          <select id="saved-dog" hidden><option value="">Saved profiles</option></select>
+        </div>
+      </section>
+
+      <section class="dropzone" id="dropzone" aria-labelledby="upload-title">
+        <svg class="icon"><use href="#upload"/></svg>
+        <h2 id="upload-title">Upload today's recording</h2>
+        <p id="file-label">Drag and drop your dog's video here</p>
+        <input type="file" id="clip" accept=".mp4,.mov,.avi,.webm" class="sr-only" tabindex="-1" aria-label="Monitoring video">
+        <button type="button" class="browse" id="browse"><svg class="icon"><use href="#folder"/></svg>Browse files</button>
+        <small>MP4 · MOV · AVI · WebM</small>
+      </section>
+
+      <button id="analyze" class="primary analyze" type="submit"><svg class="icon"><use href="#play"/></svg>Understand my dog's day</button>
+      <details id="recording-details" class="recording-details">
+        <summary>Recording details and routine comparison</summary>
+        <div class="field-grid">
+          <label>Footage source<select id="source"><option value="real_owned_video">My dog's recording</option><option value="real_public_video">Public reference clip</option></select></label>
+          <label>Camera name<input id="camera" maxlength="80" placeholder="Living room camera"></label>
+          <label>Monitoring circumstances<select id="context"><option value="unknown">Unknown</option><option value="alone_verified">Dog alone</option><option value="human_present_reported">Person present</option></select></label>
+          <label>Verified recording start<input type="datetime-local" id="recorded-at"></label>
+          <label>Recording time zone<input id="zone" value="America/New_York"></label>
+          <div class="example-fields">
+            <label class="toggle"><input type="checkbox" id="example"> Compare with an example routine</label>
+            <label id="example-clock" hidden>Example start time<input id="example-time" type="time" value="14:00"></label>
+          </div>
+        </div>
+        <p>Real routine comparisons use earlier dated recordings from the same dog and camera. The example routine is fictional.</p>
+      </details>
+    </form>
+
+    <div id="progress" class="progress-panel" role="status" aria-live="polite" hidden>
+      <div><span class="pulse"></span><span id="progress-label"></span></div>
+      <progress id="progress-bar" value="0" max="100" aria-label="Recording analysis"></progress>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <div id="results" hidden>
+      <div id="example-banner" class="example-banner" hidden></div>
+      <div class="recording-note"><span id="result-file"></span><span id="coverage"></span><span id="reuse-note" hidden>Showing saved analysis of this recording.</span></div>
+      <section class="metrics" aria-label="Event overview">
+        <div class="metric observed"><svg class="icon"><use href="#eye"/></svg><div><h2>Observed events</h2><strong id="observed">—</strong></div></div>
+        <div class="metric routine"><svg class="icon"><use href="#check"/></svg><div><h2>Routine events</h2><strong id="routine">—</strong></div></div>
+        <div class="metric unusual"><svg class="icon"><use href="#bell"/></svg><div><h2>Unusual events</h2><strong id="unusual">—</strong></div></div>
+      </section>
+
+      <section class="card attention" aria-labelledby="attention-title">
+        <h2 id="attention-title"><svg class="icon amber"><use href="#bell"/></svg>Events requiring your attention</h2>
+        <div id="attention-body"></div>
+      </section>
+
+      <div class="report-grid">
+        <section class="card timeline-card" aria-labelledby="timeline-title">
+          <h2 id="timeline-title"><svg class="icon blue"><use href="#clock"/></svg>Behavioral timeline</h2>
+          <ol class="timeline" id="timeline"></ol>
+          <p id="empty-timeline" class="secondary" hidden>A dog could not be identified in the sampled moments.</p>
+        </section>
+        <section class="card journal-card" aria-labelledby="journal-title">
+          <h2><svg class="icon purple"><use href="#book"/></svg><span id="journal-title">Recording journal</span></h2>
+          <p id="journal"></p>
+          <div class="recommendations"><h3><svg class="icon amber"><use href="#bulb"/></svg>Recommendations for tomorrow</h3>
+            <ul id="recommendations"></ul>
+          </div>
+          <a class="download" id="download" href="#">Download report</a>
+        </section>
+      </div>
+
+      <section class="card talk" aria-labelledby="talk-title">
+        <div class="talk-heading"><svg class="icon"><use href="#chat"/></svg><div><h2 id="talk-title">Ask PawTalk</h2><p>Have a question about your dog's day?</p></div></div>
+        <div id="answers" aria-live="polite"></div>
+        <form id="ask-form" class="ask">
+          <label for="question" class="sr-only">Ask PawTalk a question</label>
+          <input type="text" id="question" placeholder="What should I pay attention to tomorrow?" maxlength="600" autocomplete="off" required>
+          <button type="submit" id="ask-button" class="primary" aria-label="Send question"><svg class="icon"><use href="#send"/></svg></button>
+        </form>
+      </section>
+    </div>
+    <footer><svg class="icon"><use href="#paw"/></svg><p>Private. Personalized. Always connected.</p></footer>
+  </main>
+</body>
+</html>
